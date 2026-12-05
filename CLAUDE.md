@@ -79,4 +79,4 @@ npm run build        # must pass before publishing
 
 - **Newsletter (Cabana Club):** the signup form is Flodesk's embed (form id `69a492cf680779e5364b6ffe`); its wording and fields are changed in Flodesk. `home.css` only restyles it — never replace it with a homemade form (signups might stop arriving).
 - **Discovery-call booking:** Dubsado form embedded on the contact page (`contact.dubsado.embedUrl` in the CMS).
-- **Supabase project:** `rgtfgqbpsvqhgnfdsali`. Editor logins are Supabase Auth users; public sign-ups are off.
+- **Supabase project:** `zuwrlzmppdscpyestcbz` (org "bysamanthabrown", Sam is Owner; moved off the old shared project `rgtfgqbpsvqhgnfdsali` in Dec 2026). Editor logins are Supabase Auth users; public sign-ups are off.
