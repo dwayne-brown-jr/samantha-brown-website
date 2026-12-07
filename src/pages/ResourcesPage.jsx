@@ -22,7 +22,7 @@ function ResourcesPage() {
       </section>
 
       <EditableSection contentKey="visibility.resources.newsletter">
-        <section className="sb-cabana" aria-labelledby="newsletter-h">
+        <section className="sb-cabana" id="newsletter" aria-labelledby="newsletter-h">
           <div className="sb-wrap sb-cabana-grid">
             <div>
               <p className="sb-script has-icon"><IconSticker name="mailHeart" size={52} /><EditableText contentKey="resources.newsletter.scriptLabel" as="span" /></p>
@@ -35,7 +35,7 @@ function ResourcesPage() {
       </EditableSection>
 
       <EditableSection contentKey="visibility.resources.free">
-        <section className="sb-band" aria-labelledby="tools-h">
+        <section className="sb-band" id="tools" aria-labelledby="tools-h">
           <div className="sb-wrap">
             <div className="sb-section-head">
               <p className="sb-script has-icon"><IconSticker name="lightbulb" size={52} /><EditableText contentKey="resources.tools.scriptLabel" as="span" /></p>

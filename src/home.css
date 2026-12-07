@@ -365,3 +365,21 @@
 .sb-sticker { position: relative; display: inline-grid; place-items: center; flex: none; }
 .sb-sticker > svg:first-child { position: absolute; inset: 0; }
 .sb-sticker > svg + svg { position: relative; }
+
+/* ══ Top menu dropdowns (desktop): open on hover or keyboard focus ══ */
+.sb-has-drop { position: relative; }
+.sb-caret { display: inline-block; width: 7px; height: 7px; margin-left: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-3px) rotate(45deg); }
+.sb-drop { position: absolute; top: 100%; left: -20px; z-index: 10; display: flex; gap: var(--s6); padding: var(--s4) var(--s5); background: var(--paper); border: var(--outline); border-radius: 22px;
+  box-shadow: var(--shadow-soft); opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out), visibility 0s 160ms; }
+.sb-drop::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 14px; } /* hover bridge from the tab to the panel */
+.sb-has-drop:hover > .sb-drop, .sb-has-drop:focus-within > .sb-drop { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.sb-drop-group { min-width: 190px; }
+.sb-drop-title { margin: 0 0 var(--s1); font: 700 1.35rem/1.2 var(--script); color: var(--olive-deep); white-space: nowrap; }
+.sb-drop ul { list-style: none; margin: 0; padding: 0; }
+.sb-header .sb-nav-links .sb-drop a { display: grid; padding: 7px 0; white-space: nowrap; }
+.sb-nav-links .sb-drop a::after { bottom: 3px; }
+.sb-drop small { font-size: .8125rem; color: var(--muted); }
+.sb-menu .sb-menu-sub { list-style: none; margin: 0; padding: var(--s2) 0 var(--s4) var(--s4); border-bottom: 1px solid var(--line); }
+.sb-menu .sb-menu-sub a { display: block; padding: var(--s2) 0; border: 0; font-size: 1.125rem; font-weight: 500; letter-spacing: 0; }
+.sb-menu .sb-menu-links > li:has(.sb-menu-sub) > a { border-bottom: 0; padding-bottom: var(--s2); }
+@media (prefers-reduced-motion: reduce) { .sb-drop, .sb-split-side, .sb-split-bar { transition: none; } }

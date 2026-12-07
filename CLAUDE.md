@@ -39,7 +39,7 @@ npm run build        # must pass before publishing
 
 ## How the code is organised
 
-- React 19 + Vite single-page app. Pages switch by URL hash: `/#services`, `/#about`, `/#contact`, `/#resources`, `/#audit`, `/#implementation`, `/#fractional`, `/#corporate`. Home is `/`. A hash that isn't a page name shows a blank page, so **don't use `#section` anchors for in-page links**; use `PageLink` / `navigateTo` from `src/links.js` and `src/components/ui.jsx` (they support landing on a section after switching page).
+- React 19 + Vite single-page app. Pages switch by URL hash: `/#services` (the split "choose your side" screen with the drag bar), `/#for-brands` and `/#for-creators` (each side's offers), `/#about`, `/#contact`, `/#resources`, `/#audit`, `/#implementation`, `/#fractional`, `/#corporate`. Home is `/`. A hash that isn't a page name shows a blank page, so **don't use `#section` anchors for in-page links**; use `PageLink` / `navigateTo` from `src/links.js` and `src/components/ui.jsx` (they support landing on a section after switching page).
 - `src/App.jsx` — routing, page list, a few global styles.
 - `src/pages/` — one file per page. `HomePage.jsx` is the redesigned home page.
 - `src/components/layout.jsx` — header (with the phone menu), footer, back-to-top button. Nav labels live in `NAV_LINKS` there.

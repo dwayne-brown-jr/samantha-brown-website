@@ -10,7 +10,7 @@ import "./home.css";
 import "./pages.css";
 import { Nav, Footer, BackToTop } from "./components/layout";
 import HomePage from "./pages/HomePage";
-import ServicesPage from "./pages/ServicesPage";
+import ServicesPage, { ServicesAudiencePage } from "./pages/ServicesPage";
 import ServiceDetailPage from "./pages/ServiceDetailPage";
 import AboutPage from "./pages/AboutPage";
 import ResourcesPage from "./pages/ResourcesPage";
@@ -56,6 +56,8 @@ export default function App() {
   const pages = {
     home: <HomePage setPage={setPage} />,
     services: <ServicesPage setPage={setPage} />,
+    "for-brands": <ServicesAudiencePage setPage={setPage} side="brands" />,
+    "for-creators": <ServicesAudiencePage setPage={setPage} side="creators" />,
     audit: <ServiceDetailPage setPage={setPage} serviceKey="audit" />,
     implementation: <ServiceDetailPage setPage={setPage} serviceKey="implementation" />,
     fractional: <ServiceDetailPage setPage={setPage} serviceKey="fractional" />,

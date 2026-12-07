@@ -147,6 +147,13 @@ export const defaultContent = {
   "services.hero.scriptLabel": "find your fit",
   "services.hero.heading": "choose your path",
   "services.hero.subheading": "not sure where to start? no worries—let's break it down.",
+  "services.split.hint": "drag to choose",
+  "services.split.brands.title": "for brands",
+  "services.split.brands.body": "speaking, brand collaborations & content that actually converts, because it's genuine, not performative.",
+  "services.split.brands.cta": "explore partnerships",
+  "services.split.creators.title": "for creators & founders",
+  "services.split.creators.body": "backend systems, client experience & ongoing ops support, built for how you actually work.",
+  "services.split.creators.cta": "explore services",
   "services.marquee": "systems that actually work",
 
   "services.creators.scriptLabel": "for the creators & service providers",

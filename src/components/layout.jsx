@@ -20,13 +20,27 @@ function Wordmark() {
 /* ══════════════════════════════════════════════════════════════
    NAVIGATION
    ══════════════════════════════════════════════════════════════ */
+/* Top menu. "groups" open as a dropdown on hover / keyboard focus on desktop, and are
+   listed under their parent in the phone menu. The parent itself still links to its page. */
 const NAV_LINKS = [
-  { label: "work together", note: "audits, builds & fractional support", page: "services" },
+  { label: "services", note: "for brands, creators & founders", page: "services", groups: [
+    { title: "for brands", links: [{ label: "partnerships", page: "for-brands", section: "brands" }] },
+    { title: "for creators & founders", links: [
+      { label: "fractional ops manager", page: "fractional" },
+      { label: "brand experience audit", page: "audit" },
+      { label: "full implementation", page: "implementation" },
+    ] },
+  ] },
   { label: "about", note: "the backstory, no stuffiness", page: "about" },
-  { label: "kind words", note: "as told by my fave people", page: "home", section: "quotes" },
-  { label: "cabana club", note: "the newsletter, no productivity guilt", page: "resources" },
+  { label: "resources", note: "the newsletter, tools & favorites", page: "resources", groups: [
+    { links: [
+      { label: "the life-first business", hint: "newsletter sign-up", page: "resources", section: "newsletter" },
+      { label: "tools & favorites", page: "resources", section: "tools" },
+    ] },
+  ] },
+  { label: "contact", note: "let's talk", page: "contact" },
 ];
-const SERVICE_PAGES = ["services", "audit", "implementation", "fractional", "corporate"];
+const SERVICE_PAGES = ["services", "for-brands", "for-creators", "audit", "implementation", "fractional", "corporate"];
 
 function Nav({ page, setPage, scrollY, isEditing }) {
   const { getContent } = useCMS();
@@ -58,7 +72,29 @@ function Nav({ page, setPage, scrollY, isEditing }) {
           <PageLink to="home" onNavigate={() => go("home")} className="sb-wordmark"><Wordmark /></PageLink>
           <nav aria-label="main" className="sb-nav-desktop">
             <ul className="sb-nav-links">
-              {NAV_LINKS.map((l) => <li key={l.label}>{navLink(l, l.label)}</li>)}
+              {NAV_LINKS.map((l) => (
+                <li key={l.label} className={l.groups ? "sb-has-drop" : undefined}>
+                  {navLink(l, <>{l.label}{l.groups && <span className="sb-caret" aria-hidden="true" />}</>)}
+                  {l.groups && (
+                    <div className="sb-drop">
+                      {l.groups.map((g, gi) => (
+                        <div key={gi} className="sb-drop-group">
+                          {g.title && <p className="sb-drop-title">{g.title}</p>}
+                          <ul>
+                            {g.links.map((c) => (
+                              <li key={c.label}>
+                                <PageLink to={c.page} onNavigate={() => go(c.page, c.section)}>
+                                  {c.label}{c.hint && <small>{c.hint}</small>}
+                                </PageLink>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </li>
+              ))}
             </ul>
           </nav>
           <PageLink to="contact" onNavigate={() => go("contact")} className="sb-btn sb-btn-solid sb-btn-small sb-nav-cta">{getContent("nav.cta")}</PageLink>
@@ -76,7 +112,18 @@ function Nav({ page, setPage, scrollY, isEditing }) {
           </div>
           <nav aria-label="main (mobile)">
             <ol className="sb-menu-links">
-              {NAV_LINKS.map((l) => <li key={l.label}>{navLink(l, <>{l.label}<small>{l.note}</small></>)}</li>)}
+              {NAV_LINKS.map((l) => (
+                <li key={l.label}>
+                  {navLink(l, <>{l.label}<small>{l.note}</small></>)}
+                  {l.groups && (
+                    <ul className="sb-menu-sub">
+                      {l.groups.flatMap((g) => g.links).map((c) => (
+                        <li key={c.label}><PageLink to={c.page} onNavigate={() => go(c.page, c.section)}>{c.label}</PageLink></li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              ))}
             </ol>
           </nav>
           <p className="sb-script sb-menu-foot"><EditableText contentKey="footer.tagline" as="span" /></p>
@@ -104,7 +151,6 @@ function Footer({ setPage, isEditing }) {
         <nav aria-label="footer">
           <ul className="sb-nav-links sb-foot-links">
             {NAV_LINKS.map((l) => <li key={l.label}><PageLink to={l.page} onNavigate={() => go(l.page, l.section)}>{l.label}</PageLink></li>)}
-            <li><PageLink to="contact" onNavigate={() => go("contact")}>contact</PageLink></li>
             {email && <li><a href={`mailto:${email}`}>{email}</a></li>}
           </ul>
         </nav>
