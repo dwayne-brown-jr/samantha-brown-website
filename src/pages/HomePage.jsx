@@ -116,8 +116,8 @@ function HomePage({ setPage }) {
               <p className="sb-hero-script" aria-live="off"><RotatingPhrase contentKey="home.hero.typewriterPhrases" label="rotating lines" /></p>
               <p className="sb-lede"><EditableText contentKey="home.hero.subheading" as="span" /></p>
               <div className="sb-actions">
-                <EditableBtn contentKey="home.hero.ctaPrimary" className="sb-btn sb-btn-solid" defaultLabel="work with me" defaultLink="services" nav={nav} />
-                <EditableBtn contentKey="home.hero.ctaSecondary" className="sb-btn sb-btn-ghost" defaultLabel="brand partnerships" defaultLink="contact" nav={nav} />
+                <EditableBtn contentKey="home.hero.ctaPrimary" className="sb-btn sb-btn-solid" defaultLabel="start with the deep dive" defaultLink="audit" nav={nav} />
+                <EditableBtn contentKey="home.hero.ctaSecondary" className="sb-btn sb-btn-ghost" defaultLabel="the life-first business" defaultLink="about" nav={nav} />
               </div>
             </div>
           </div>

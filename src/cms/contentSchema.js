@@ -15,10 +15,10 @@ export const defaultContent = {
   "nav.cta": "work with me",
 
   // ─── HOME: HERO ───
-  "home.hero.heading": "your business should work for your life — not the other way around",
-  "home.hero.subheading": "feel-good systems, revenue expansion & brand experiences for established creators, service providers & leaders who are done choosing between growth and their sanity",
-  "home.hero.ctaPrimary": "work with me",
-  "home.hero.ctaSecondary": "brand partnerships",
+  "home.hero.heading": "your business looks polished online. it should feel that way behind the scenes, too.",
+  "home.hero.subheading": "premium systems, client experience & brand cohesion for women who are already booked, already earning & still carrying it all in their head.",
+  "home.hero.ctaPrimary": "start with the deep dive",
+  "home.hero.ctaSecondary": "the life-first business",
   "home.hero.typewriterPhrases": ["systems that scale", "revenue that grows", "a life you actually enjoy", "boundaries that stick", "growth without burnout"],
   "home.hero.bubbleTags": [
     { emoji: "🏖️", text: "feel-good systems", bg: "#FFFFFF" },
@@ -134,10 +134,10 @@ export const defaultContent = {
   "home.closing.cta.link": "services",
   "home.closing.ctaSecondary.label": "book a discovery call →",
   "home.closing.ctaSecondary.link": "contact",
-  "home.hero.ctaPrimary.label": "work with me",
-  "home.hero.ctaPrimary.link": "services",
-  "home.hero.ctaSecondary.label": "brand partnerships",
-  "home.hero.ctaSecondary.link": "contact",
+  "home.hero.ctaPrimary.label": "start with the deep dive",
+  "home.hero.ctaPrimary.link": "audit",
+  "home.hero.ctaSecondary.label": "the life-first business",
+  "home.hero.ctaSecondary.link": "about",
   "about.closing.cta.label": "work with me →",
   "about.closing.cta.link": "services",
   "about.closing.ctaSecondary.label": "join the cabana club →",
@@ -465,7 +465,7 @@ export const defaultContent = {
   "blocks.resources.newsletter": [],
 
   // ─── HOME (restyle): text the new layout adds ───
-  "home.hero.kicker": "feel-good systems for life-first businesses",
+  "home.hero.kicker": "for women-led service businesses & creators",
   "home.welcome.slip.grantedLabel": "granted to:",
   "home.welcome.slip.grantedValue": "you.",
   "home.welcome.slip.forLabel": "for:",
