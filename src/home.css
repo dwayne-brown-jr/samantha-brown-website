@@ -107,18 +107,23 @@
   background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: var(--grid) var(--grid); background-position: var(--grid-x, 0) var(--grid-y, 0); border-bottom: var(--outline); }
 .sb-hero-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: var(--s7); align-items: stretch; }
-/* The video column is exactly as tall as the text. The drawing inside the video runs from
-   3.3% to 96.4% of its height and covers the middle 68% of its width, so the video is drawn
-   at height / 0.931 to make the drawing start at the eyebrow and end at the buttons, unless
-   the column is too narrow, when it shrinks to fit the column's width instead. */
+/* The drawing inside the video runs from 3.3% to 96.4% of its height and from 16.1% to
+   84.2% of its width. The video is placed so the drawing's left edge sits on the page's
+   left margin (in line with the logo), and sized as tall as the screen allows below the
+   menu bar (32px clear above and below), never shorter than the text beside it and never
+   so wide that the drawing comes within 24px of the text. */
 .sb-hero-media { position: relative; margin: 0; min-height: 0; container-type: size; }
-.sb-hero-video { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-  --side: min(100cqh / 0.931, 100cqw / 0.7); width: var(--side); height: var(--side); max-width: none;
+.sb-hero-video { position: absolute; top: 50%; transform: translateY(-50%);
+  --side: min(max(100cqh / 0.931, (100svh - var(--header-h) - 2 * var(--s6)) / 0.931), (100cqw + var(--s7) - var(--s5)) / 0.681);
+  left: calc(-0.161 * var(--side)); width: var(--side); height: var(--side); max-width: none;
   display: block; aspect-ratio: 1; background: #F5F3ED;
   --fade: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent), linear-gradient(transparent, #000 3%, #000 97%, transparent);
   -webkit-mask-image: var(--fade); -webkit-mask-composite: source-in; mask-image: var(--fade); mask-composite: intersect; }
 .sb-doodle { position: absolute; z-index: 3; width: 96px; height: auto; pointer-events: none; }
-.sb-hero .sb-hero-kicker { margin-bottom: var(--s3); font-size: clamp(1.4rem, min(1.1rem + .8vw, 3.6vh), 1.9rem); }
+.sb-hero .sb-hero-kicker { margin-bottom: var(--s4); font-size: clamp(1.4rem, min(1.1rem + .8vw, 3.6vh), 1.9rem); color: var(--espresso); }
+/* Highlighter bar behind the eyebrow: a flat yellow band over the lower part of the letters */
+.sb-hero .sb-hero-kicker > span { padding: 0 .3em; margin-left: -.3em; -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  background: linear-gradient(transparent 38%, var(--yellow) 38%, var(--yellow) 94%, transparent 94%); }
 .sb-hero-copy h1 { margin-bottom: var(--s5); text-transform: lowercase; font-size: clamp(2.1rem, min(1.2rem + 3.2vw, 7.6vh), 4.4rem); }
 /* The design sets the headline size; ignore leftover per-key font overrides from the old layout */
 .sb-hero-copy h1 > span { font-size: inherit !important; line-height: inherit !important; }
@@ -310,7 +315,7 @@
   /* Phone: copy first, then the video in the normal flow, wider than the column so the
      drawing (the middle 68%) fills it; the negative margins trim the paper above and below */
   .sb-hero-media { container-type: normal; width: min(140%, 560px); justify-self: center; margin: -4.2% 0; }
-  .sb-hero-video { position: static; transform: none; width: 100%; height: auto; }
+  .sb-hero-video { position: static; transform: none; width: 100%; height: auto; left: auto; }
   .sb-welcome { padding: var(--s7) 0; }
   .sb-slip-col { position: static; }
   .sb-slip { transform: rotate(-.8deg); }
