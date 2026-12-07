@@ -137,7 +137,7 @@ export const defaultContent = {
   "home.hero.ctaPrimary.label": "start with the deep dive",
   "home.hero.ctaPrimary.link": "audit",
   "home.hero.ctaSecondary.label": "the life-first business",
-  "home.hero.ctaSecondary.link": "about",
+  "home.hero.ctaSecondary.link": "resources",
   "about.closing.cta.label": "work with me →",
   "about.closing.cta.link": "services",
   "about.closing.ctaSecondary.label": "join the cabana club →",

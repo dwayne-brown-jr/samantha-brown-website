@@ -17,7 +17,7 @@
 .sb-jump { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s6); }
 
 /* Sections */
-.sb-band { padding: var(--s9) 0; }
+.sb-band { padding: var(--sec) 0; }
 .sb-band + .sb-band { border-top: var(--outline); }
 .sb-band.is-paper { background: var(--azure); }
 .sb-band.is-paper .sb-offer:not([style]) { background: var(--lace); }
@@ -57,13 +57,13 @@
 
 /* "What makes this different" and pull quotes */
 .sb-home .sb-story-block { max-width: 62ch; font-size: clamp(1.15rem, 1.05rem + .4vw, 1.375rem); line-height: 1.55; }
-.sb-quote-band { padding: var(--s9) 0; background: var(--espresso); color: var(--lace); }
+.sb-quote-band { padding: var(--sec) 0; background: var(--espresso); color: var(--lace); }
 .sb-quote-band blockquote { margin: 0; max-width: 30ch; font-family: var(--script); font-style: normal; font-weight: 600; color: var(--yellow); font-size: clamp(2.1rem, 1.6rem + 2vw, 3.2rem); line-height: 1.15; }
 .sb-quote-band figcaption { margin-top: var(--s5); color: var(--lace); font-size: .9375rem; }
 .sb-quote-band figcaption::before { content: "— "; }
 
 /* Closing call to action, the cabana club's peach wash */
-.sb-cta-band { padding: var(--s9) 0; background: var(--yellow); border-top: var(--outline); }
+.sb-cta-band { padding: var(--sec) 0; background: var(--yellow); border-top: var(--outline); }
 .sb-cta-band .sb-btn-ghost { background: var(--azure); }
 .sb-cta-band h2 { margin-bottom: var(--s4); max-width: 20ch; }
 .sb-cta-band .sb-script { margin-bottom: var(--s6); }
@@ -112,7 +112,7 @@
 @media (max-width: 1100px) { .sb-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 960px) {
   .sb-page-hero { padding: calc(var(--header-h) + var(--s6)) 0 var(--s7); }
-  .sb-band, .sb-quote-band, .sb-cta-band { padding: var(--s8) 0; }
+  .sb-band, .sb-quote-band, .sb-cta-band { padding: var(--s7) 0; }
   .sb-offers.is-cols-2 { grid-template-columns: 1fr; }
   .sb-fit-grid, .sb-beliefs { grid-template-columns: 1fr; }
   .sb-fit-no { padding: var(--s5); }

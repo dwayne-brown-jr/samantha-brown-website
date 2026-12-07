@@ -6,7 +6,8 @@ import { EditableImage } from "../cms/EditableImage";
 import { EditableSection } from "../cms/EditableSection";
 import { EditableCardGroup } from "../cms/EditableCardGroup";
 import { EditableBlockList } from "../cms/EditableBlockList";
-import { Marquee, EditableBtn, NewsletterForm, PageLink, DecoratedText, DecoratedArrayText, RotatingPhrase } from "../components/ui";
+import { EditableBtn, NewsletterForm, PageLink, DecoratedText, DecoratedArrayText } from "../components/ui";
+import { PhraseListEditor } from "../cms/EditablePhrases";
 import { IconSticker, stickerFor, iconForTitle } from "../components/brand";
 import { emphasizeCaps, scriptJoiner, markEnding } from "../decorate";
 
@@ -40,9 +41,24 @@ function HomeMarquee({ isEditing }) {
     obs.observe(el);
     return () => obs.disconnect();
   }, []);
+  const { value } = useContent("home.hero.typewriterPhrases");
+  const phrases = (Array.isArray(value) ? value : []).filter(Boolean);
+  // Enough copies to run wider than any screen; two identical tracks loop seamlessly
+  const run = Array.from({ length: Math.max(2, Math.ceil(12 / Math.max(phrases.length, 1))) }, () => phrases).flat();
+  const track = (k) => (
+    <div className="sb-ticker-track" aria-hidden={k ? "true" : undefined} style={{ animation: "marquee 70s linear infinite" }}>
+      {run.map((p, i) => (
+        <span key={`${k}-${i}`} className="sb-ticker-item">
+          <span>{p}</span>
+          <img src={i % 2 ? "/brand/starburst-green.svg" : "/brand/starburst-espresso.svg"} alt="" width="34" height="34" />
+        </span>
+      ))}
+    </div>
+  );
   return (
-    <div ref={ref} className={`sb-marquee${offscreen ? " is-offscreen" : ""}`} aria-hidden={isEditing ? undefined : "true"}>
-      <Marquee contentKey="global.marquee1" text="feel-good systems · built with intention · sustainable growth" bg={C.butter} color={C.charcoal} />
+    <div ref={ref} className={`sb-marquee sb-ticker${offscreen ? " is-offscreen" : ""}`} aria-hidden={isEditing ? undefined : "true"}>
+      {phrases.length > 0 && <>{track(0)}{track(1)}</>}
+      {isEditing && <span className="sb-ticker-edit"><PhraseListEditor contentKey="home.hero.typewriterPhrases" label="scrolling lines" /></span>}
     </div>
   );
 }
@@ -113,11 +129,10 @@ function HomePage({ setPage }) {
             <div className="sb-hero-copy">
               <p className="sb-script sb-hero-kicker"><EditableText contentKey="home.hero.kicker" as="span" /></p>
               <h1 style={heroColor ? { color: heroColor } : undefined}><DecoratedText contentKey="home.hero.heading" decorate={emphasizeCaps} /></h1>
-              <p className="sb-hero-script" aria-live="off"><RotatingPhrase contentKey="home.hero.typewriterPhrases" label="rotating lines" /></p>
               <p className="sb-lede"><EditableText contentKey="home.hero.subheading" as="span" /></p>
               <div className="sb-actions">
                 <EditableBtn contentKey="home.hero.ctaPrimary" className="sb-btn sb-btn-solid" defaultLabel="start with the deep dive" defaultLink="audit" nav={nav} />
-                <EditableBtn contentKey="home.hero.ctaSecondary" className="sb-btn sb-btn-ghost" defaultLabel="the life-first business" defaultLink="about" nav={nav} />
+                <EditableBtn contentKey="home.hero.ctaSecondary" className="sb-btn sb-btn-ghost" defaultLabel="the life-first business" defaultLink="resources" nav={nav} />
               </div>
             </div>
           </div>

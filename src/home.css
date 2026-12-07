@@ -13,6 +13,7 @@
   --peach: var(--yellow); --blue: var(--azure); --lavender: var(--azure); --sand: #ECE5DA; --line: #E2D7C9; --paper: #FFFDF9;
   --script: "Caveat", "Bradley Hand", cursive;
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px; --s10: 128px;
+  --sec: 72px; --sec-lg: 88px; /* space above/below home sections (was 96/128) */
   --radius: 28px; --outline: 1.5px solid var(--espresso); --shadow: 6px 6px 0 -1px var(--espresso); --shadow-soft: 3px 3px 0 -1px var(--espresso);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --t-display: clamp(2.6rem, 1.4rem + 3.8vw, 4.6rem);
@@ -118,26 +119,31 @@
   -webkit-mask-image: var(--fade); -webkit-mask-composite: source-in; mask-image: var(--fade); mask-composite: intersect; }
 .sb-doodle { position: absolute; z-index: 3; width: 96px; height: auto; pointer-events: none; }
 .sb-hero .sb-hero-kicker { margin-bottom: var(--s3); font-size: clamp(1.4rem, min(1.1rem + .8vw, 3.6vh), 1.9rem); }
-.sb-hero-copy h1 { margin-bottom: var(--s4); text-transform: lowercase; font-size: clamp(2.1rem, min(1.2rem + 3.2vw, 7.6vh), 4.4rem); }
+.sb-hero-copy h1 { margin-bottom: var(--s5); text-transform: lowercase; font-size: clamp(2.1rem, min(1.2rem + 3.2vw, 7.6vh), 4.4rem); }
 /* The design sets the headline size; ignore leftover per-key font overrides from the old layout */
 .sb-hero-copy h1 > span { font-size: inherit !important; line-height: inherit !important; }
-.sb-hero .sb-hero-script { min-height: 1.2em; margin-bottom: var(--s4); font-family: var(--script); font-style: normal; font-weight: 700; color: var(--olive-deep); font-size: clamp(1.7rem, min(1.3rem + 1.2vw, 4.8vh), 2.5rem); line-height: 1.15; }
 .sb-rotator { display: inline-block; position: relative; }
 .sb-rotator-word { display: inline-block; }
 .sb-home .sb-lede { font-size: var(--t-lede); color: var(--muted); margin-bottom: var(--s6); }
 .sb-actions { display: flex; flex-wrap: wrap; gap: var(--s3); }
 .sb-hero .sb-lede { margin-bottom: var(--s6); max-width: 52ch; font-size: clamp(1.0625rem, min(.9rem + .5vw, 2.4vh), 1.3rem); }
 @media (prefers-reduced-motion: no-preference) {
-  .sb-hero-kicker, .sb-hero-copy h1, .sb-hero-script, .sb-hero-copy .sb-lede, .sb-actions { animation: sb-settle 700ms var(--ease-out) both; }
-  .sb-hero-copy h1 { animation-delay: 60ms; } .sb-hero-script { animation-delay: 120ms; } .sb-hero-copy .sb-lede { animation-delay: 180ms; } .sb-actions { animation-delay: 240ms; }
+  .sb-hero-kicker, .sb-hero-copy h1, .sb-hero-copy .sb-lede, .sb-actions { animation: sb-settle 700ms var(--ease-out) both; }
+  .sb-hero-copy h1 { animation-delay: 60ms; } .sb-hero-copy .sb-lede { animation-delay: 180ms; } .sb-actions { animation-delay: 240ms; }
   @keyframes sb-settle { from { opacity: .35; transform: translateY(10px); } }
 }
 
+/* Home ticker: Sam's script phrases, brand-kit starbursts between them */
+.sb-ticker { position: relative; display: flex; overflow: hidden; white-space: nowrap; background: var(--yellow); border-bottom: var(--outline); padding: 10px 0; }
+.sb-ticker-track { display: inline-flex; flex: none; align-items: center; }
+.sb-ticker-item { display: inline-flex; align-items: center; gap: 28px; padding-left: 28px; font-family: var(--script); font-weight: 700; font-size: clamp(1.5rem, 1.3rem + .5vw, 1.85rem); line-height: 1.2; color: var(--espresso); }
+.sb-ticker-item img { width: 34px; height: 34px; flex: none; }
+.sb-ticker-edit { position: absolute; right: var(--s4); top: 50%; transform: translateY(-50%); }
 /* Marquee (the shared Marquee component, paused off-screen) */
 .sb-marquee.is-offscreen [style*="animation"] { animation-play-state: paused !important; }
 
 /* Welcome: the permission slip */
-.sb-welcome { padding: var(--s10) 0 var(--s9); }
+.sb-welcome { padding: var(--sec-lg) 0 var(--sec); }
 .sb-welcome-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--s9); align-items: start; }
 .sb-slip-col { position: sticky; top: 110px; }
 .sb-slip-wrap { position: relative; transform: rotate(-1.2deg); }
@@ -153,7 +159,7 @@
 .sb-ticks li::before { content: ""; position: absolute; left: -2px; top: calc(var(--s4) - .1em); width: 30px; height: 30px; background: var(--main-star) center / contain no-repeat; }
 
 /* Without / with systems */
-.sb-contrast { padding: var(--s9) 0; }
+.sb-contrast { padding: var(--sec) 0; }
 .sb-contrast-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s5); align-items: start; }
 .sb-contrast-grid > div { border-radius: var(--radius); padding: var(--s7); }
 .sb-home .sb-contrast h3 { font-size: 1.25rem; margin-bottom: var(--s5); }
@@ -169,8 +175,8 @@
 /* Services: offers with prices. Each card spans the five shared rows (title, price,
    body, tag, button) through subgrid, so cards are equal height and every row lines up.
    The card group wraps each card in its own div, so that div joins the subgrid too. */
-.sb-services { padding: var(--s10) 0 var(--s9); }
-.sb-offers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto 1fr auto auto; column-gap: var(--s5); row-gap: 0; margin-bottom: var(--s9); }
+.sb-services { padding: var(--sec-lg) 0 var(--sec); }
+.sb-offers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto 1fr auto auto; column-gap: var(--s5); row-gap: 0; margin-bottom: var(--s7); }
 .sb-offers > div { display: grid !important; grid-row: span 5; grid-template-rows: subgrid; row-gap: var(--s3); }
 .sb-offer { border-radius: var(--radius); padding: var(--s6); display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: var(--s3); background: var(--peach); border: var(--outline); position: relative; transition: transform 300ms var(--ease-out), box-shadow 300ms var(--ease-out); }
 .sb-offer h3 { align-self: end; }
@@ -189,7 +195,7 @@
 .sb-path-brands { background: var(--azure); }
 
 /* About */
-.sb-about { padding: var(--s9) 0; background: var(--azure); border-block: var(--outline); }
+.sb-about { padding: var(--sec) 0; background: var(--azure); border-block: var(--outline); }
 .sb-about-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s9); align-items: center; }
 .sb-about-copy h2 { margin-bottom: var(--s4); }
 .sb-about-photo { margin: 0; }
@@ -198,7 +204,7 @@
 .sb-home .sb-story { max-width: 46ch; font-size: clamp(1.25rem, 1.1rem + .6vw, 1.625rem); margin-top: var(--s5); }
 
 /* Proof: the ledger */
-.sb-proof { padding: var(--s9) 0; }
+.sb-proof { padding: var(--sec) 0; }
 .sb-ledger { margin: 0 0 var(--s7); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: var(--outline); }
 .sb-ledger > div { padding: var(--s5) var(--s5) 0 0; }
 .sb-ledger > div + div { padding-left: var(--s5); border-left: 1px solid var(--line); }
@@ -210,7 +216,7 @@
 .sb-stamps li::before { content: ""; width: 16px; height: 16px; flex: none; background: var(--star) center / 16px no-repeat; }
 
 /* Values */
-.sb-values { padding: var(--s9) 0; }
+.sb-values { padding: var(--sec) 0; }
 .sb-values-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s8) var(--s9); }
 .sb-value .sb-sticker { margin-bottom: var(--s4); }
 .sb-home .sb-value h3 { font-size: clamp(1.6rem, 1.25rem + 1.2vw, 2.25rem); margin-bottom: var(--s3); }
@@ -218,7 +224,7 @@
 .sb-home .sb-value p { color: var(--muted); }
 
 /* Kind words */
-.sb-quotes { padding: var(--s9) 0 var(--s10); }
+.sb-quotes { padding: var(--sec) 0 var(--sec-lg); }
 .sb-quotes-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto auto; gap: var(--s5); }
 .sb-quotes-grid > div:first-child { grid-row: span 2; }
 .sb-quote { flex: 1; margin: 0; background: var(--azure); border: var(--outline); border-radius: var(--radius); padding: var(--s6); display: flex; flex-direction: column; justify-content: space-between; position: relative; }
@@ -235,7 +241,7 @@
 .sb-home .sb-quote-lead.is-long blockquote p { font-size: clamp(1.25rem, 1.05rem + .7vw, 1.5rem); line-height: 1.35; }
 
 /* Cabana club + closing */
-.sb-cabana { padding: var(--s9) 0 var(--s10); background: var(--azure); border-top: var(--outline); }
+.sb-cabana { padding: var(--sec) 0 var(--sec-lg); background: var(--azure); border-top: var(--outline); }
 .sb-cabana-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--s9); align-items: center; }
 .sb-cabana h2 { margin-bottom: var(--s5); }
 .sb-signup { background: var(--lace); display: grid; gap: var(--s4); min-width: 0; }
@@ -305,12 +311,12 @@
      drawing (the middle 68%) fills it; the negative margins trim the paper above and below */
   .sb-hero-media { container-type: normal; width: min(140%, 560px); justify-self: center; margin: -4.2% 0; }
   .sb-hero-video { position: static; transform: none; width: 100%; height: auto; }
-  .sb-welcome { padding: var(--s8) 0 var(--s7); }
+  .sb-welcome { padding: var(--s7) 0; }
   .sb-slip-col { position: static; }
   .sb-slip { transform: rotate(-.8deg); }
   .sb-welcome-grid { gap: var(--s7); }
-  .sb-contrast, .sb-proof, .sb-about, .sb-values { padding: var(--s8) 0; }
-  .sb-services, .sb-quotes, .sb-cabana { padding: var(--s8) 0; }
+  .sb-contrast, .sb-proof, .sb-about, .sb-values { padding: var(--s7) 0; }
+  .sb-services, .sb-quotes, .sb-cabana { padding: var(--s7) 0; }
   .sb-contrast-grid > div, .sb-path { padding: var(--s6); }
   .sb-offers { grid-template-columns: 1fr; grid-template-rows: none; row-gap: var(--s4); margin-bottom: var(--s7); }
   .sb-offers > div, .sb-offer { grid-row: auto; grid-template-rows: none; }
