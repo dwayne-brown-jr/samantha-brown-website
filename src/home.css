@@ -102,9 +102,10 @@
   background-size: var(--grid) var(--grid); background-position: var(--grid-x, 0) var(--grid-y, 0); border-bottom: var(--outline); }
 .sb-hero-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); gap: var(--s8); align-items: center; }
 .sb-hero { overflow-x: clip; }
-/* The video has empty paper round its edges, so it is drawn a little larger than its box */
-.sb-hero-media { margin: 0; }
-.sb-hero-video { transform: scale(1.14); }
+/* The drawing fills the video's height but only its middle 68% across, so the video is
+   made wider than its column: the empty paper at the sides spills out, the drawing stays
+   inside. The negative top/bottom margins trim the thin strip of paper above and below. */
+.sb-hero-media { margin: -4.2% 0; width: 140%; justify-self: center; }
 /* The video's own paper fades into the hero's, so the edges don't show */
 .sb-hero-video { display: block; width: 100%; height: auto; aspect-ratio: 1; background: #F5F3ED;
   --fade: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent), linear-gradient(transparent, #000 3%, #000 97%, transparent);
@@ -293,8 +294,7 @@
   .sb-hero-copy { order: -1; }
   .sb-hero { --grid: 24px; }
   .sb-hero-grid { gap: var(--s5); }
-  .sb-hero-media { width: 100%; max-width: 440px; margin: calc(-1 * var(--s4)) auto calc(-1 * var(--s6)); }
-  .sb-hero-video { transform: scale(1.2); }
+  .sb-hero-media { width: min(140%, 560px); }
   .sb-welcome { padding: var(--s8) 0 var(--s7); }
   .sb-slip-col { position: static; }
   .sb-slip { transform: rotate(-.8deg); }
