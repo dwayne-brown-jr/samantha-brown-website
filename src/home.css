@@ -8,6 +8,7 @@
 :root {
   /* the five brand colours */
   --lace: #F6F3EE; --espresso: #4A2817; --green: #837E3E; --yellow: #FFF295; --azure: #C3DBE7;
+  --green-btn: #757036; /* earth green a shade deeper so lace button text passes contrast (4.6:1) */
   /* roles (older names kept so every page picks up the kit) */
   --bg: var(--lace); --ink: var(--espresso); --muted: #6B4A38; --olive: var(--green); --olive-deep: #6B6732;
   --peach: var(--yellow); --blue: var(--azure); --lavender: var(--azure); --sand: #ECE5DA; --line: #E2D7C9; --paper: #FFFDF9;
@@ -36,7 +37,7 @@
 
 /* Buttons */
 .sb-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 var(--s5); border-radius: 999px; font: 600 .875rem/1 "Rubik", sans-serif; letter-spacing: .06em; text-transform: lowercase; text-decoration: none; white-space: nowrap; border: var(--outline); cursor: pointer; transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out); }
-.sb-home a.sb-btn-solid, .sb-header a.sb-btn-solid, .sb-btn-solid { background: var(--espresso); color: var(--lace); }
+.sb-home a.sb-btn-solid, .sb-header a.sb-btn-solid, .sb-btn-solid { background: var(--green-btn); color: var(--lace); }
 .sb-home a.sb-btn-ghost, .sb-btn-ghost { background: var(--yellow); color: var(--espresso); }
 .sb-btn-small { min-height: 44px; padding: 0 var(--s4); }
 .sb-btn:active { transform: scale(.97); }
