@@ -101,7 +101,10 @@
   background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: var(--grid) var(--grid); background-position: var(--grid-x, 0) var(--grid-y, 0); border-bottom: var(--outline); }
 .sb-hero-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); gap: var(--s8); align-items: center; }
+.sb-hero { overflow-x: clip; }
+/* The video has empty paper round its edges, so it is drawn a little larger than its box */
 .sb-hero-media { margin: 0; }
+.sb-hero-video { transform: scale(1.14); }
 /* The video's own paper fades into the hero's, so the edges don't show */
 .sb-hero-video { display: block; width: 100%; height: auto; aspect-ratio: 1; background: #F5F3ED;
   --fade: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent), linear-gradient(transparent, #000 3%, #000 97%, transparent);
@@ -287,10 +290,11 @@
   .sb-wordmark { font-size: 1rem; }
   .sb-hero { padding: calc(var(--header-h) + var(--s6)) 0 var(--s8); }
   .sb-hero-grid, .sb-welcome-grid, .sb-cabana-grid, .sb-contrast-grid, .sb-values-grid, .sb-quotes-grid, .sb-about-grid, .sb-paths-grid { grid-template-columns: 1fr; }
-  .sb-hero-grid { gap: var(--s7); }
   .sb-hero-copy { order: -1; }
   .sb-hero { --grid: 24px; }
-  .sb-hero-media { width: 100%; max-width: 440px; margin-inline: auto; }
+  .sb-hero-grid { gap: var(--s5); }
+  .sb-hero-media { width: 100%; max-width: 440px; margin: calc(-1 * var(--s4)) auto calc(-1 * var(--s6)); }
+  .sb-hero-video { transform: scale(1.2); }
   .sb-welcome { padding: var(--s8) 0 var(--s7); }
   .sb-slip-col { position: static; }
   .sb-slip { transform: rotate(-.8deg); }
