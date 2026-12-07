@@ -12,7 +12,7 @@ export const defaultContent = {
   "global.email": "sam@bysamanthabrown.com",
 
   // ─── NAV ───
-  "nav.cta": "work with me",
+  "nav.cta": "contact",
 
   // ─── HOME: HERO ───
   "home.hero.heading": "your business looks polished online. it should feel that way behind the scenes, too.",

@@ -38,7 +38,8 @@ const NAV_LINKS = [
       { label: "tools & favorites", page: "resources", section: "tools" },
     ] },
   ] },
-  { label: "contact", note: "let's talk", page: "contact" },
+  // On desktop the green button at the right is the contact link; the phone menu (which hides that button) lists it
+  { label: "contact", note: "let's talk", page: "contact", phoneOnly: true },
 ];
 const SERVICE_PAGES = ["services", "for-brands", "for-creators", "audit", "implementation", "fractional", "corporate"];
 
@@ -72,7 +73,7 @@ function Nav({ page, setPage, scrollY, isEditing }) {
           <PageLink to="home" onNavigate={() => go("home")} className="sb-wordmark"><Wordmark /></PageLink>
           <nav aria-label="main" className="sb-nav-desktop">
             <ul className="sb-nav-links">
-              {NAV_LINKS.map((l) => (
+              {NAV_LINKS.filter((l) => !l.phoneOnly).map((l) => (
                 <li key={l.label} className={l.groups ? "sb-has-drop" : undefined}>
                   {navLink(l, <>{l.label}{l.groups && <span className="sb-caret" aria-hidden="true" />}</>)}
                   {l.groups && (
