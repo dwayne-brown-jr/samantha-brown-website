@@ -61,7 +61,7 @@ button.ugc-badge { cursor: pointer; }
 .ugc-card figcaption { display: grid; gap: 2px; font-size: .9375rem; line-height: 1.4; }
 .ugc-card figcaption strong { font-weight: 600; }
 .ugc-card figcaption span { color: var(--muted); }
-.ugc-card figcaption .ugc-placement { font-family: "Fraunces", Georgia, serif; font-style: italic; color: var(--olive); }
+.ugc-card figcaption .ugc-placement { font-family: var(--script); font-style: normal; color: var(--olive); }
 .ugc-card figcaption .ugc-alt { font-size: .8125rem; }
 
 /* Services */
@@ -78,7 +78,7 @@ button.ugc-badge { cursor: pointer; }
 .ugc-rate-card { grid-row: span 3; display: grid; grid-template-rows: subgrid; row-gap: var(--s2); border-radius: var(--radius); padding: var(--s6); background: var(--peach); }
 .ugc-tint-2 { background: var(--blue); } .ugc-tint-3 { background: var(--lavender); }
 .sb-home .ugc-rate-card p { margin: 0; }
-.sb-home .ugc-price { font-family: "Fraunces", Georgia, serif; font-style: italic; font-size: 1.6rem; line-height: 1.2; color: var(--olive); margin: 0; }
+.sb-home .ugc-price { font-family: var(--script); font-style: normal; font-size: 1.6rem; line-height: 1.2; color: var(--olive); margin: 0; }
 .sb-home .ugc-subhead { margin: var(--s8) 0 var(--s4); font-size: var(--t-h3); }
 .ugc-addons { display: grid; border-top: 2px solid var(--ink); }
 .ugc-addon { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s5); padding: var(--s4) 0; border-bottom: 1px solid var(--line); }

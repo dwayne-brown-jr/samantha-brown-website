@@ -2,6 +2,7 @@ import { C } from "../theme";
 import { useCMS } from "../cms/useContent";
 import { EditableText, EditableArrayString } from "../cms/EditableText";
 import { FAQAccordion, EditableTagList, EditableBtn, PageLink } from "../components/ui";
+import { IconSticker } from "../components/brand";
 
 /* One page per offer (audit, implementation, fractional, corporate). Everything comes from
    services.<key>.* (corporate uses services.corporate.detail.*); empty sections don't render. */
@@ -37,14 +38,14 @@ function ServiceDetailPage({ setPage, serviceKey }) {
 
       <section className="sb-band" aria-labelledby="problem-h">
         <div className="sb-wrap sb-narrow">
-          <div className="sb-section-head"><p className="sb-script"><EditableText contentKey="services.detail.problem.scriptLabel" as="span" /></p><h2 id="problem-h" className="is-small"><EditableText contentKey="services.detail.problem.heading" as="span" /></h2></div>
+          <div className="sb-section-head"><p className="sb-script has-icon"><IconSticker name="puzzle" color="yellow" size={48} /><EditableText contentKey="services.detail.problem.scriptLabel" as="span" /></p><h2 id="problem-h" className="is-small"><EditableText contentKey="services.detail.problem.heading" as="span" /></h2></div>
           <p className="sb-story-block"><EditableText contentKey={`${p}.problem`} as="span" /></p>
         </div>
       </section>
 
       <section className="sb-band is-paper" aria-labelledby="what-h">
         <div className="sb-wrap sb-narrow">
-          <div className="sb-section-head"><p className="sb-script"><EditableText contentKey="services.detail.what.scriptLabel" as="span" /></p><h2 id="what-h" className="is-small"><EditableText contentKey="services.detail.what.heading" as="span" /></h2></div>
+          <div className="sb-section-head"><p className="sb-script has-icon"><IconSticker name="clipboard" color="yellow" size={48} /><EditableText contentKey="services.detail.what.scriptLabel" as="span" /></p><h2 id="what-h" className="is-small"><EditableText contentKey="services.detail.what.heading" as="span" /></h2></div>
           <p><EditableText contentKey={`${p}.whatIntro`} as="span" /></p>
           {includes.length > 0 && (
             <ul className="sb-ticks is-compact">
@@ -64,7 +65,7 @@ function ServiceDetailPage({ setPage, serviceKey }) {
       {process.length > 0 && (
         <section className="sb-band" aria-labelledby="process-h">
           <div className="sb-wrap sb-narrow">
-            <div className="sb-section-head"><p className="sb-script"><EditableText contentKey="services.detail.process.scriptLabel" as="span" /></p><h2 id="process-h" className="is-small"><EditableText contentKey="services.detail.process.heading" as="span" /></h2></div>
+            <div className="sb-section-head"><p className="sb-script has-icon"><IconSticker name="calendar" color="yellow" size={48} /><EditableText contentKey="services.detail.process.scriptLabel" as="span" /></p><h2 id="process-h" className="is-small"><EditableText contentKey="services.detail.process.heading" as="span" /></h2></div>
             <ol className="sb-steps">
               {process.map((_, i) => <EditableArrayString key={i} contentKey={`${p}.process`} index={i} as="li" />)}
             </ol>
@@ -75,14 +76,14 @@ function ServiceDetailPage({ setPage, serviceKey }) {
       {(fitPerfect.length > 0 || fitNotFit.length > 0) && (
         <section className="sb-band" aria-labelledby="fit-h">
           <div className="sb-wrap">
-            <div className="sb-section-head"><p className="sb-script"><EditableText contentKey="services.detail.fit.scriptLabel" as="span" /></p><h2 id="fit-h" className="is-small"><EditableText contentKey="services.detail.fit.heading" as="span" /></h2></div>
+            <div className="sb-section-head"><p className="sb-script has-icon"><IconSticker name="heart" color="yellow" size={48} /><EditableText contentKey="services.detail.fit.scriptLabel" as="span" /></p><h2 id="fit-h" className="is-small"><EditableText contentKey="services.detail.fit.heading" as="span" /></h2></div>
             <div className="sb-fit-grid">
-              <div className="sb-fit-yes">
-                <h3><EditableText contentKey="services.detail.fitYes" as="span" /></h3>
+              <div className="sb-fit-yes sb-scallop">
+                <h3><IconSticker name="check" color="azure" size={44} /><EditableText contentKey="services.detail.fitYes" as="span" /></h3>
                 <ul>{fitPerfect.map((_, i) => <EditableArrayString key={i} contentKey={`${p}.fit.perfect`} index={i} as="li" />)}</ul>
               </div>
               <div className="sb-fit-no">
-                <h3><EditableText contentKey="services.detail.fitNo" as="span" /></h3>
+                <h3><IconSticker name="frown" color="lace" size={44} /><EditableText contentKey="services.detail.fitNo" as="span" /></h3>
                 <ul>{fitNotFit.map((_, i) => <EditableArrayString key={i} contentKey={`${p}.fit.notFit`} index={i} as="li" />)}</ul>
               </div>
             </div>
@@ -93,7 +94,7 @@ function ServiceDetailPage({ setPage, serviceKey }) {
       {different && (
         <section className="sb-band is-paper" aria-labelledby="different-h">
           <div className="sb-wrap sb-narrow">
-            <div className="sb-section-head"><p className="sb-script"><EditableText contentKey="services.detail.different.scriptLabel" as="span" /></p><h2 id="different-h" className="is-small"><EditableText contentKey="services.detail.different.heading" as="span" /></h2></div>
+            <div className="sb-section-head"><p className="sb-script has-icon"><IconSticker name="sparkles" color="yellow" size={48} /><EditableText contentKey="services.detail.different.scriptLabel" as="span" /></p><h2 id="different-h" className="is-small"><EditableText contentKey="services.detail.different.heading" as="span" /></h2></div>
             <p className="sb-story-block"><EditableText contentKey={`${p}.different`} as="span" /></p>
           </div>
         </section>
@@ -111,7 +112,7 @@ function ServiceDetailPage({ setPage, serviceKey }) {
       {faqs.length > 0 && (
         <section className="sb-band" aria-labelledby="faq-h">
           <div className="sb-wrap sb-faq">
-            <div className="sb-section-head"><p className="sb-script"><EditableText contentKey="services.detail.faq.scriptLabel" as="span" /></p><h2 id="faq-h" className="is-small"><EditableText contentKey="services.detail.faq.heading" as="span" /></h2></div>
+            <div className="sb-section-head"><p className="sb-script has-icon"><IconSticker name="messageCircle" color="yellow" size={48} /><EditableText contentKey="services.detail.faq.scriptLabel" as="span" /></p><h2 id="faq-h" className="is-small"><EditableText contentKey="services.detail.faq.heading" as="span" /></h2></div>
             <FAQAccordion faqs={faqs} contentKey={`${p}.faqs`} />
           </div>
         </section>

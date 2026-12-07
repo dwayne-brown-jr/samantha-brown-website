@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, Fragment } from "react";
-import { C } from "../theme";
+import { C, brandColor } from "../theme";
 import { useCMS, useContent } from "../cms/useContent";
 import { EditableText, EditableArrayText, EditableArrayString } from "../cms/EditableText";
 import { EditableImage } from "../cms/EditableImage";
@@ -7,6 +7,7 @@ import { EditableSection } from "../cms/EditableSection";
 import { EditableCardGroup } from "../cms/EditableCardGroup";
 import { EditableBlockList } from "../cms/EditableBlockList";
 import { FloatingTag, Marquee, EditableBtn, NewsletterForm, PageLink, DecoratedText, DecoratedArrayText, RotatingPhrase } from "../components/ui";
+import { IconSticker, stickerFor, iconForTitle } from "../components/brand";
 import { emphasizeCaps, scriptJoiner, markEnding } from "../decorate";
 
 /* ══════════════════════════════════════════════════════════════
@@ -41,12 +42,12 @@ function HomeMarquee({ isEditing }) {
   }, []);
   return (
     <div ref={ref} className={`sb-marquee${offscreen ? " is-offscreen" : ""}`} aria-hidden={isEditing ? undefined : "true"}>
-      <Marquee contentKey="global.marquee1" text="feel-good systems · built with intention · sustainable growth" bg={C.charcoal} color={C.cream} />
+      <Marquee contentKey="global.marquee1" text="feel-good systems · built with intention · sustainable growth" bg={C.butter} color={C.charcoal} />
     </div>
   );
 }
 
-const tagStyle = { fontWeight: 600, padding: "8px 16px", boxShadow: "0 18px 40px -24px rgba(44,44,40,.35), 0 4px 14px rgba(44,44,40,.08)" };
+const tagStyle = { fontWeight: 600, padding: "8px 16px", boxShadow: "3px 3px 0 -1px #4A2817" };
 const blocksStyle = { width: "min(1200px, 100% - 2 * var(--gutter))", margin: "0 auto" };
 
 /* ══════════════════════════════════════════════════════════════
@@ -56,9 +57,9 @@ function HomePage({ setPage }) {
   const { getContent, updateContent, isEditing } = useCMS();
   const nav = (p) => { if (!isEditing) { setPage(p); window.scrollTo({ top: 0 }); } };
 
-  const head = (scriptKey, headingKey, id, introKey) => (
+  const head = (scriptKey, headingKey, id, introKey, icon) => (
     <div className="sb-section-head">
-      <p className="sb-script"><EditableText contentKey={scriptKey} as="span" /></p>
+      <p className="sb-script has-icon"><IconSticker name={icon} size={52} /><EditableText contentKey={scriptKey} as="span" /></p>
       <h2 id={id}><EditableText contentKey={headingKey} as="span" /></h2>
       {introKey && <p className="sb-intro"><EditableText contentKey={introKey} as="span" /></p>}
     </div>
@@ -79,6 +80,7 @@ function HomePage({ setPage }) {
               <span className="sb-ph" style={{ "--tint": "#d9b99a" }}>
                 <EditableImage contentKey="image.home.hero" alt="sunset over the ocean, palm trees lining a coastal street" placeholderHeight="100%" placeholderRadius={0} placeholderLabel="upload your photo" placeholderBg={C.sandLight} style={{ height: "100%" }} />
               </span>
+              <img className="sb-doodle" src="/brand/starburst-green.svg" alt="" width="96" height="96" />
               {(getContent("home.hero.bubbleTags") || []).map((_, i) => (
                 <span key={i} className={`sb-tag sb-tag-${i + 1}`}>
                   <FloatingTag contentKey="home.hero.bubbleTags" index={i} field="text" style={tagStyle} />
@@ -107,11 +109,13 @@ function HomePage({ setPage }) {
         <section className="sb-welcome" aria-labelledby="welcome-h">
           <div className="sb-wrap sb-welcome-grid">
             <div className="sb-slip-col">
-              <p className="sb-script"><EditableText contentKey="home.welcome.scriptLabel" as="span" /></p>
-              <div className="sb-slip">
-                <h2 id="welcome-h"><EditableText contentKey="home.welcome.heading" as="span" /></h2>
-                <p className="sb-slip-line"><EditableText contentKey="home.welcome.slip.grantedLabel" as="span" /> <EditableText contentKey="home.welcome.slip.grantedValue" as="b" /></p>
-                <p className="sb-slip-line"><EditableText contentKey="home.welcome.slip.forLabel" as="span" /> <EditableText contentKey="home.welcome.slip.forValue" as="b" /></p>
+              <p className="sb-script has-icon"><IconSticker name="hand" size={52} /><EditableText contentKey="home.welcome.scriptLabel" as="span" /></p>
+              <div className="sb-slip-wrap">
+                <div className="sb-slip sb-scallop">
+                  <h2 id="welcome-h"><EditableText contentKey="home.welcome.heading" as="span" /></h2>
+                  <p className="sb-slip-line"><EditableText contentKey="home.welcome.slip.grantedLabel" as="span" /> <EditableText contentKey="home.welcome.slip.grantedValue" as="b" /></p>
+                  <p className="sb-slip-line"><EditableText contentKey="home.welcome.slip.forLabel" as="span" /> <EditableText contentKey="home.welcome.slip.forValue" as="b" /></p>
+                </div>
                 <EditableText contentKey="home.welcome.highlight" as="span" className="sb-stamp" />
               </div>
             </div>
@@ -128,16 +132,16 @@ function HomePage({ setPage }) {
     systems: () => (
       <section className="sb-contrast" aria-labelledby="contrast-h">
         <div className="sb-wrap">
-          {head("home.systemsComparison.scriptLabel", "home.systemsComparison.heading", "contrast-h")}
+          {head("home.systemsComparison.scriptLabel", "home.systemsComparison.heading", "contrast-h", null, "puzzle")}
           <div className="sb-contrast-grid">
             <div className="sb-col-without">
-              <h3>without systems</h3>
+              <h3 className="has-icon"><IconSticker name="frown" color="lace" size={44} />without systems</h3>
               <ul>
                 {(getContent("home.systemsComparison.without") || []).map((_, i) => <EditableArrayString key={i} contentKey="home.systemsComparison.without" index={i} as="li" />)}
               </ul>
             </div>
-            <div className="sb-col-with">
-              <h3>with systems</h3>
+            <div className="sb-col-with sb-scallop">
+              <h3 className="has-icon"><IconSticker name="sparkles" size={44} />with systems</h3>
               <ul>
                 {(getContent("home.systemsComparison.with") || []).map((_, i) => <EditableArrayString key={i} contentKey="home.systemsComparison.with" index={i} as="li" />)}
               </ul>
@@ -159,13 +163,14 @@ function HomePage({ setPage }) {
         <>
           <section className="sb-services" id="services" aria-labelledby="services-h">
             <div className="sb-wrap">
-              {head("services.creators.scriptLabel", "services.creators.heading", "services-h", "services.creators.body")}
+              {head("services.creators.scriptLabel", "services.creators.heading", "services-h", "services.creators.body", "briefcase")}
               <EditableCardGroup
                 contentKey="services.creators.cards"
                 gridClassName="sb-offers"
                 defaultNewItem={{ num: "04", title: "new service", price: "TBD", body: "description here", page: "contact", bg: "#F5E6DC" }}
                 renderCard={(c, i) => (
-                  <article className={`sb-offer${i === 1 ? " sb-offer-feature" : ""}`} style={c.bg ? { background: c.bg } : undefined}>
+                  <article className={`sb-offer${i === 1 ? " sb-offer-feature" : ""}`} style={c.bg ? { background: brandColor(c.bg) } : undefined}>
+                    <IconSticker name={iconForTitle(c.title)} color={stickerFor(brandColor(c.bg))} size={60} className="sb-corner-sticker" />
                     <h3><EditableArrayText contentKey="services.creators.cards" index={i} field="title" /></h3>
                     <p className="sb-price"><EditableArrayText contentKey="services.creators.cards" index={i} field="price" /></p>
                     <p><EditableArrayText contentKey="services.creators.cards" index={i} field="body" /></p>
@@ -176,6 +181,7 @@ function HomePage({ setPage }) {
               />
               <div className="sb-paths-grid">
                 <article className="sb-path">
+                  <IconSticker name="building" size={60} className="sb-corner-sticker" />
                   <p className="sb-script"><EditableText contentKey="services.corporate.scriptLabel" as="span" /></p>
                   <h3><EditableText contentKey="services.corporate.heading" as="span" /></h3>
                   <p><EditableText contentKey="services.corporate.body" as="span" /></p>
@@ -183,6 +189,7 @@ function HomePage({ setPage }) {
                   {pathLink(1)}
                 </article>
                 <article className="sb-path sb-path-brands">
+                  <IconSticker name="megaphone" size={60} className="sb-corner-sticker" />
                   <p className="sb-script"><EditableText contentKey="services.brands.scriptLabel" as="span" /></p>
                   <h3><EditableText contentKey="services.brands.heading" as="span" /></h3>
                   <p><EditableText contentKey="services.brands.body" as="span" /></p>
@@ -201,7 +208,7 @@ function HomePage({ setPage }) {
       <section className="sb-about" id="about" aria-labelledby="about-h">
         <div className="sb-wrap sb-about-grid">
           <div className="sb-about-copy">
-            <p className="sb-script"><EditableText contentKey="about.hero.scriptLabel" as="span" /></p>
+            <p className="sb-script has-icon"><IconSticker name="sun" size={52} /><EditableText contentKey="about.hero.scriptLabel" as="span" /></p>
             <h2 id="about-h"><EditableText contentKey="about.hero.title" as="span" /></h2>
             <p className="sb-lede"><EditableText contentKey="about.hero.subtitle" as="span" /></p>
             <p><EditableText contentKey="about.hero.body" as="span" /></p>
@@ -223,7 +230,7 @@ function HomePage({ setPage }) {
       <EditableSection contentKey="visibility.home.stats">
         <section className="sb-proof" id="proof" aria-labelledby="proof-h">
           <div className="sb-wrap">
-            {head("home.stats.scriptLabel", "home.stats.heading", "proof-h")}
+            {head("home.stats.scriptLabel", "home.stats.heading", "proof-h", null, "star")}
             <EditableCardGroup
               contentKey="home.stats"
               gridClassName="sb-ledger"
@@ -248,13 +255,14 @@ function HomePage({ setPage }) {
       <>
         <section className="sb-values" aria-labelledby="values-h">
           <div className="sb-wrap">
-            {head("home.coreValues.scriptLabel", "home.coreValues.heading", "values-h")}
+            {head("home.coreValues.scriptLabel", "home.coreValues.heading", "values-h", null, "sprout")}
             <EditableCardGroup
               contentKey="home.coreValues.cards"
               gridClassName="sb-values-grid"
               defaultNewItem={{ emoji: "✨", title: "new value", desc: "description here" }}
-              renderCard={(_, i) => (
+              renderCard={(v, i) => (
                 <div className="sb-value">
+                  <IconSticker emoji={v.emoji} color={["yellow", "azure", "green"][i % 3]} size={60} />
                   <h3><DecoratedArrayText contentKey="home.coreValues.cards" index={i} field="title" decorate={scriptJoiner} /></h3>
                   <p><EditableArrayText contentKey="home.coreValues.cards" index={i} field="desc" /></p>
                 </div>
@@ -270,13 +278,13 @@ function HomePage({ setPage }) {
       <EditableSection contentKey="visibility.home.testimonials">
         <section className="sb-quotes" id="quotes" aria-labelledby="quotes-h">
           <div className="sb-wrap">
-            {head("home.testimonials.scriptLabel", "home.testimonials.heading", "quotes-h")}
+            {head("home.testimonials.scriptLabel", "home.testimonials.heading", "quotes-h", null, "heart")}
             <EditableCardGroup
               contentKey="home.testimonials"
               gridClassName="sb-quotes-grid"
               defaultNewItem={{ text: "new testimonial", author: "role, company" }}
               renderCard={(t, i) => (
-                <figure className={`sb-quote${i === 0 ? " sb-quote-lead" : ""}${String(t.text ?? "").length > 160 ? " is-long" : ""}`}>
+                <figure className={`sb-quote${i === 0 ? " sb-quote-lead sb-scallop" : ""}${String(t.text ?? "").length > 160 ? " is-long" : ""}`}>
                   <blockquote><EditableArrayText contentKey="home.testimonials" index={i} field="text" as="p" /></blockquote>
                   <figcaption><EditableArrayText contentKey="home.testimonials" index={i} field="author" /></figcaption>
                 </figure>
@@ -292,12 +300,12 @@ function HomePage({ setPage }) {
         <section className="sb-cabana" id="cabana" aria-labelledby="cabana-h">
           <div className="sb-wrap sb-cabana-grid">
             <div>
-              <p className="sb-script"><EditableText contentKey="home.newsletter.scriptLabel" as="span" /></p>
+              <p className="sb-script has-icon"><IconSticker name="mailHeart" color="yellow" size={52} /><EditableText contentKey="home.newsletter.scriptLabel" as="span" /></p>
               <h2 id="cabana-h"><DecoratedText contentKey="home.closing.heading" decorate={markEnding} /></h2>
               <p><EditableText contentKey="home.closing.body" as="span" /></p>
               <p className="sb-script"><EditableText contentKey="home.closing.script" as="span" /></p>
             </div>
-            <div className="sb-signup">
+            <div className="sb-signup sb-scallop">
               {(isEditing || getContent("home.newsletter.heading")) && <h3><EditableText contentKey="home.newsletter.heading" as="span" /></h3>}
               {(isEditing || getContent("home.newsletter.body")) && <p><EditableText contentKey="home.newsletter.body" as="span" /></p>}
               <NewsletterForm />

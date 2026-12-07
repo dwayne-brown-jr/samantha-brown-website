@@ -1,12 +1,13 @@
-import { C } from "../theme";
+import { C, brandColor } from "../theme";
 import { useCMS } from "../cms/useContent";
 import { EditableText, EditableArrayText } from "../cms/EditableText";
 import { EditableSection } from "../cms/EditableSection";
 import { EditableCardGroup } from "../cms/EditableCardGroup";
 import { EmojiIcon, BrandGlyph, brandForLabel } from "../icons";
 import { NewsletterForm } from "../components/ui";
+import { IconSticker } from "../components/brand";
 
-const toolTints = ["var(--peach)", "var(--blue)", "var(--lavender)", "var(--sand)"];
+const toolTints = ["var(--yellow)", "var(--azure)", "var(--green)", "var(--azure)"];
 
 /* The Cabana Club: newsletter signup (Flodesk's form, skinned like the home page's card) and her toolkit */
 function ResourcesPage() {
@@ -24,11 +25,11 @@ function ResourcesPage() {
         <section className="sb-cabana" aria-labelledby="newsletter-h">
           <div className="sb-wrap sb-cabana-grid">
             <div>
-              <p className="sb-script"><EditableText contentKey="resources.newsletter.scriptLabel" as="span" /></p>
+              <p className="sb-script has-icon"><IconSticker name="mailHeart" size={52} /><EditableText contentKey="resources.newsletter.scriptLabel" as="span" /></p>
               <h2 id="newsletter-h"><EditableText contentKey="resources.newsletter.heading" as="span" /></h2>
               <p><EditableText contentKey="resources.newsletter.body" as="span" /></p>
             </div>
-            <div className="sb-signup"><NewsletterForm /></div>
+            <div className="sb-signup sb-scallop"><NewsletterForm /></div>
           </div>
         </section>
       </EditableSection>
@@ -37,7 +38,7 @@ function ResourcesPage() {
         <section className="sb-band" aria-labelledby="tools-h">
           <div className="sb-wrap">
             <div className="sb-section-head">
-              <p className="sb-script"><EditableText contentKey="resources.tools.scriptLabel" as="span" /></p>
+              <p className="sb-script has-icon"><IconSticker name="lightbulb" size={52} /><EditableText contentKey="resources.tools.scriptLabel" as="span" /></p>
               <h2 id="tools-h"><EditableText contentKey="resources.tools.heading" as="span" /></h2>
               <p className="sb-intro"><EditableText contentKey="resources.tools.subheading" as="span" /></p>
             </div>
@@ -47,12 +48,16 @@ function ResourcesPage() {
               defaultNewItem={{ emoji: "✨", title: "new tool", desc: "why you recommend it" }}
               renderCard={(tool, i) => (
                 <article className="sb-tool">
-                  <div className="sb-tool-icon" style={{ background: tool.bg || toolTints[i % toolTints.length] }}>
+                  <div className="sb-tool-icon" style={{ background: brandColor(tool.bg) || toolTints[i % toolTints.length] }}>
                     {isEditing
                       ? <span style={{ fontSize: 36 }}><EditableArrayText contentKey="resources.tools.items" index={i} field="emoji" /></span>
-                      : brandForLabel(tool.title)
-                        ? <BrandGlyph brand={brandForLabel(tool.title)} size={34} color={C.charcoal} />
-                        : <EmojiIcon emoji={tool.emoji} size={36} color={C.charcoal} />}
+                      : (
+                        <IconSticker color="lace" size={84}>
+                          {brandForLabel(tool.title)
+                            ? <BrandGlyph brand={brandForLabel(tool.title)} size={30} color={C.charcoal} />
+                            : <EmojiIcon emoji={tool.emoji} size={34} color={C.charcoal} />}
+                        </IconSticker>
+                      )}
                   </div>
                   <div className="sb-tool-body">
                     <h3><EditableArrayText contentKey="resources.tools.items" index={i} field="title" /></h3>

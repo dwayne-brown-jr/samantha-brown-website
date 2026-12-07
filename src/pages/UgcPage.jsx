@@ -6,7 +6,7 @@ import { EditableImage } from "../cms/EditableImage";
 import { EditableCardGroup } from "../cms/EditableCardGroup";
 import { ArrayMediaControls } from "../cms/EditableMedia";
 import { PageLink } from "../components/ui";
-import { Monogram } from "../components/layout";
+import { Wordmark } from "../components/layout";
 import { navigateTo } from "../links";
 import "../ugc.css";
 
@@ -98,7 +98,7 @@ export function UgcHeader({ setPage, scrollY, isEditing }) {
     <header className={`sb-header${scrollY > 8 ? " is-stuck" : ""}`}>
       <div className="sb-wrap sb-header-row">
         <PageLink to="home" onNavigate={() => { if (!isEditing) navigateTo(setPage, "home"); }} className="sb-wordmark">
-          <Monogram /><EditableText contentKey="global.siteName" as="span" />
+          <Wordmark />
         </PageLink>
         <nav aria-label="sections" className="sb-nav-desktop">
           <ul className="sb-nav-links">

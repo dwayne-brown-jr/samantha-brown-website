@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { C } from "../theme";
+import { C, brandColor, isDarkColor } from "../theme";
 import { pageHref } from "../links";
 import { useCMS, useContent } from "../cms/useContent";
 import { EditableText, EditableArrayText, EditableArrayString } from "../cms/EditableText";
@@ -9,13 +9,11 @@ import { PhraseListEditor } from "../cms/EditablePhrases";
 /* ── Floating Tag (angled pill that hangs off image edges) ── */
 const bubbleColorOptions = [
   { label: "white",  value: "#FFFFFF" },
-  { label: "cream",  value: "#FDFAF4" },
-  { label: "butter", value: "#F2E84B" },
-  { label: "blue",   value: "#D8EBF9" },
-  { label: "earth",  value: "#7A5C4E" },
-  { label: "olive",  value: "#555407" },
-  { label: "sand",   value: "#E2DDD4" },
-  { label: "charcoal", value: "#2C2C28" },
+  { label: "old lace",  value: "#F6F3EE" },
+  { label: "pastel yellow", value: "#FFF295" },
+  { label: "light azure",   value: "#C3DBE7" },
+  { label: "earth green",  value: "#837E3E" },
+  { label: "espresso", value: "#4A2817" },
 ];
 
 function FloatingTag({ emoji, text, contentKey, index, field, style = {} }) {
@@ -23,7 +21,7 @@ function FloatingTag({ emoji, text, contentKey, index, field, style = {} }) {
   const item = contentKey ? getContent(contentKey)?.[index] : null;
   const val = item?.[field] ?? text ?? "";
   const emojiVal = item?.emoji ?? emoji ?? "";
-  const bgVal = item?.bg ?? style.background ?? C.white;
+  const bgVal = brandColor(item?.bg ?? style.background ?? C.white);
 
   const [editingEmoji, setEditingEmoji] = useState(false);
   const [emojiDraft, setEmojiDraft] = useState(emojiVal);
@@ -39,9 +37,9 @@ function FloatingTag({ emoji, text, contentKey, index, field, style = {} }) {
   const saveEmoji = () => { updateField({ emoji: emojiDraft }); setEditingEmoji(false); };
 
   // Text color: dark bg → white text, light bg → charcoal text
-  const isDarkBg = ["#555407", "#2C2C28", "#7A5C4E"].includes(bgVal);
-  const textColor = isDarkBg ? C.white : C.charcoal;
-  const borderColor = isDarkBg ? "transparent" : C.sand;
+  const isDarkBg = isDarkColor(bgVal);
+  const textColor = isDarkBg ? C.cream : C.charcoal;
+  const borderColor = C.charcoal;
 
   return (
     <div style={{ position: "relative", display: "inline-block" }}>
@@ -49,8 +47,7 @@ function FloatingTag({ emoji, text, contentKey, index, field, style = {} }) {
         display: "inline-flex", alignItems: "center", gap: 8,
         borderRadius: 50,
         padding: "10px 18px",
-        border: `1px solid ${borderColor}`,
-        boxShadow: "0 4px 16px rgba(0,0,0,0.1)",
+        border: `1.5px solid ${borderColor}`,
         fontFamily: "'Rubik', sans-serif", fontWeight: 700, fontSize: 13,
         color: textColor, whiteSpace: "nowrap",
         ...style, background: bgVal,
@@ -141,14 +138,14 @@ function Marquee({ text, contentKey, bg = C.charcoal, color = C.sand, speed = 60
       <div style={{ display: "inline-flex", animation: `marquee ${speed}s linear infinite` }}>
         {items.map((t, i) => (
           <span key={i} style={{ fontFamily: "'Rubik', sans-serif", fontWeight: 500, fontSize: 14, color, letterSpacing: "0.5px", textTransform: "lowercase", padding: "0 32px", display: "inline-flex", alignItems: "center", gap: 32 }}>
-            {t} <span style={{ color: C.butter, fontSize: 10 }}>✦</span>
+            {t} <span style={{ color: C.olive, fontSize: 10 }}>✦</span>
           </span>
         ))}
       </div>
       <div style={{ display: "inline-flex", animation: `marquee ${speed}s linear infinite` }}>
         {items.map((t, i) => (
           <span key={`d-${i}`} style={{ fontFamily: "'Rubik', sans-serif", fontWeight: 500, fontSize: 14, color, letterSpacing: "0.5px", textTransform: "lowercase", padding: "0 32px", display: "inline-flex", alignItems: "center", gap: 32 }}>
-            {t} <span style={{ color: C.butter, fontSize: 10 }}>✦</span>
+            {t} <span style={{ color: C.olive, fontSize: 10 }}>✦</span>
           </span>
         ))}
       </div>

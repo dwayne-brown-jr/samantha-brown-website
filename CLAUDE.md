@@ -60,8 +60,10 @@ npm run build        # must pass before publishing
 
 ## Design guardrails
 
-- Colours: cream `#FDFAF4` background, ink `#2C2C28` text, olive `#555407` accent, pastels `#F5E6DC` / `#D6E8EC` / `#EDE8F4`, yellow `#F2E84B` highlight. Use the CSS variables in `home.css`.
-- Fonts: Rubik (headings bold, lowercase) and Fraunces italic for the handwritten "script" lines. No third font.
+- Sam's brand kit is the source of truth: https://claude.ai/artifact/WdzJwn1TbatphozL6jQwGE (logos, doodles, rules). Logo and doodle files used on the site are in `public/brand/`.
+- Colours: the kit's five, as CSS variables in `home.css`: old lace `#F6F3EE` ground, espresso `#4A2817` text and outlines, earth green `#837E3E`, pastel yellow `#FFF295`, light azure `#C3DBE7`. Flat colour, no gradients; earth green only for large text (script lines use the deeper `--olive-deep`). Colours saved in the editor before the kit are shown as their kit match (`brandColor` in `theme.js`).
+- Fonts: Rubik (headings bold, lowercase) and Caveat for the handwritten "script" lines. No third font.
+- Shapes: pills with a 1.5px espresso outline for buttons; outlined cards with big round corners; scalloped text boxes (`.sb-scallop`) and scalloped icon stickers (`IconSticker` in `src/components/brand.jsx`) for icons on sections and cards.
 - Motion: only the rotating hero line and the marquee. No scroll-triggered fade-ins, no counting numbers. Always respect reduced-motion.
 - Every link must go somewhere real (no `href="#"`). Nothing may be invisible until the visitor scrolls.
 - Check phone (390 wide) as carefully as desktop.

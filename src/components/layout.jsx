@@ -5,12 +5,15 @@ import { PageLink } from "./ui";
 import { navigateTo } from "../links";
 import { EditableText } from "../cms/EditableText";
 
-function Monogram() {
+/* The official wordmark from the brand kit. The site name stays as text for screen
+   readers, and shows while editing so it can still be changed. */
+function Wordmark() {
+  const { isEditing } = useCMS();
   return (
-    <svg className="sb-mono" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
-      <circle cx="16" cy="16" r="15" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      <text x="16" y="21" textAnchor="middle" fontFamily="Fraunces, Georgia, serif" fontStyle="italic" fontSize="15" fill="currentColor">sb</text>
-    </svg>
+    <>
+      <img className="sb-logo" src="/brand/wordmark-espresso.png" alt="" width="120" height="46" />
+      <EditableText contentKey="global.siteName" as="span" className={isEditing ? undefined : "sb-sr-only"} />
+    </>
   );
 }
 
@@ -52,7 +55,7 @@ function Nav({ page, setPage, scrollY, isEditing }) {
     <>
       <header className={`sb-header${scrollY > 8 ? " is-stuck" : ""}`}>
         <div className="sb-wrap sb-header-row">
-          <PageLink to="home" onNavigate={() => go("home")} className="sb-wordmark"><Monogram /><EditableText contentKey="global.siteName" as="span" /></PageLink>
+          <PageLink to="home" onNavigate={() => go("home")} className="sb-wordmark"><Wordmark /></PageLink>
           <nav aria-label="main" className="sb-nav-desktop">
             <ul className="sb-nav-links">
               {NAV_LINKS.map((l) => <li key={l.label}>{navLink(l, l.label)}</li>)}
@@ -68,7 +71,7 @@ function Nav({ page, setPage, scrollY, isEditing }) {
       <dialog ref={menuRef} id="sb-menu" className="sb-menu" aria-label="menu" onClose={() => setMenuOpen(false)} onClick={(e) => { if (e.target === e.currentTarget) setMenuOpen(false); }}>
         <div className="sb-menu-inner">
           <div className="sb-menu-top">
-            <span className="sb-wordmark"><EditableText contentKey="global.siteName" as="span" /></span>
+            <span className="sb-wordmark"><Wordmark /></span>
             <button className="sb-icon-btn" type="button" onClick={() => setMenuOpen(false)}>close</button>
           </div>
           <nav aria-label="main (mobile)">
@@ -94,6 +97,7 @@ function Footer({ setPage, isEditing }) {
     <footer className="sb-footer">
       <div className="sb-wrap sb-footer-grid">
         <div>
+          <img className="sb-foot-badge" src="/brand/badge-round-yellow.png" alt="" width="104" height="104" loading="lazy" />
           <p className="sb-foot-mark"><EditableText contentKey="global.siteName" as="span" /></p>
           <p className="sb-script sb-foot-script"><EditableText contentKey="footer.tagline" as="span" /></p>
         </div>
@@ -155,4 +159,4 @@ function BackToTop({ scrollY }) {
   );
 }
 
-export { Nav, Footer, BackToTop, Monogram };
+export { Nav, Footer, BackToTop, Wordmark };

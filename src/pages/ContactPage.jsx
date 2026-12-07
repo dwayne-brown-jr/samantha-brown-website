@@ -1,6 +1,7 @@
 import { useRef, useEffect } from "react";
 import { useCMS } from "../cms/useContent";
 import { EditableText } from "../cms/EditableText";
+import { IconSticker } from "../components/brand";
 
 /* Discovery-call booking: Sam's Dubsado form (URL set in the editor), plus an email alternative */
 function ContactPage() {
@@ -25,7 +26,7 @@ function ContactPage() {
       <section className="sb-page-hero">
         <div className="sb-wrap">
           <h1><EditableText contentKey="contact.hero.heading" as="span" /></h1>
-          <p className="sb-script"><EditableText contentKey="contact.hero.subheading" as="span" /></p>
+          <p className="sb-script has-icon"><IconSticker name="calendar" size={52} /><EditableText contentKey="contact.hero.subheading" as="span" /></p>
         </div>
       </section>
 
@@ -42,8 +43,8 @@ function ContactPage() {
             </div>
           )}
 
-          <div className="sb-email-alt">
-            <h3><EditableText contentKey="contact.emailAlt.heading" as="span" /></h3>
+          <div className="sb-email-alt sb-scallop">
+            <h3><IconSticker name="mailHeart" size={48} /><EditableText contentKey="contact.emailAlt.heading" as="span" /></h3>
             <p><EditableText contentKey="contact.emailAlt.body" as="span" /> {email && <a href={`mailto:${email}`}>{email}</a>}</p>
           </div>
         </div></div>
