@@ -47,7 +47,8 @@
 .sb-fit-grid ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3); }
 .sb-fit-grid li { position: relative; padding-left: var(--s6); }
 .sb-fit-yes { background: var(--yellow); }
-.sb-fit-yes li::before { content: ""; position: absolute; left: -3px; top: 0; width: 26px; height: 26px; background: var(--main-star) center / contain no-repeat; }
+/* on yellow the main star's yellow outline disappears, so this box uses the azure starburst */
+.sb-fit-yes li::before { content: ""; position: absolute; left: -2px; top: .05em; width: 24px; height: 24px; background: url("/brand/starburst-azure.svg") center / contain no-repeat; }
 .sb-fit-no { background: var(--paper); border: var(--outline); color: var(--muted); }
 .sb-fit-no li::before { content: ""; position: absolute; left: 0; top: .15em; width: 20px; height: 20px; background: var(--cross) center / 18px no-repeat; }
 
