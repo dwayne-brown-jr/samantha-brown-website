@@ -6,7 +6,7 @@ import { EditableImage } from "../cms/EditableImage";
 import { EditableSection } from "../cms/EditableSection";
 import { EditableCardGroup } from "../cms/EditableCardGroup";
 import { EditableBlockList } from "../cms/EditableBlockList";
-import { FloatingTag, Marquee, EditableBtn, NewsletterForm, PageLink, DecoratedText, DecoratedArrayText, RotatingPhrase } from "../components/ui";
+import { Marquee, EditableBtn, NewsletterForm, PageLink, DecoratedText, DecoratedArrayText, RotatingPhrase } from "../components/ui";
 import { IconSticker, stickerFor, iconForTitle } from "../components/brand";
 import { emphasizeCaps, scriptJoiner, markEnding } from "../decorate";
 
@@ -47,7 +47,38 @@ function HomeMarquee({ isEditing }) {
   );
 }
 
-const tagStyle = { fontWeight: 600, padding: "8px 16px", boxShadow: "3px 3px 0 -1px #4A2817" };
+/* Hero animation (public/media). Loops silently; people who ask their device
+   for less motion get the still first frame instead. */
+function HeroVideo() {
+  const ref = useRef(null);
+  useEffect(() => {
+    const v = ref.current;
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const apply = () => { if (!v) return; if (mq.matches) { v.pause(); v.currentTime = 0; } else { v.play().catch(() => {}); } };
+    apply();
+    mq.addEventListener("change", apply);
+    // Size and line up the hero's grid paper with the 18-square grid inside the video
+    const hero = v?.closest(".sb-hero");
+    const fit = () => {
+      if (!v || !hero) return;
+      const a = v.getBoundingClientRect(), b = hero.getBoundingClientRect();
+      if (!a.width) return;
+      const cell = a.width / 18;
+      hero.style.setProperty("--grid", `${cell}px`);
+      hero.style.setProperty("--grid-x", `${(a.left - b.left) % cell}px`);
+      hero.style.setProperty("--grid-y", `${(a.top - b.top) % cell}px`);
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    if (hero) ro.observe(hero);
+    if (v) ro.observe(v);
+    return () => { mq.removeEventListener("change", apply); ro.disconnect(); };
+  }, []);
+  return (
+    <video ref={ref} className="sb-hero-video" src="/media/hero.mp4" poster="/media/hero-poster.jpg"
+      width="1080" height="1080" muted loop playsInline preload="auto" aria-hidden="true" />
+  );
+}
 const blocksStyle = { width: "min(1200px, 100% - 2 * var(--gutter))", margin: "0 auto" };
 
 /* ══════════════════════════════════════════════════════════════
@@ -76,16 +107,8 @@ function HomePage({ setPage }) {
       return (
         <section className="sb-hero" id="top">
           <div className="sb-wrap sb-hero-grid">
-            <figure className="sb-hero-photo">
-              <span className="sb-ph" style={{ "--tint": "#d9b99a" }}>
-                <EditableImage contentKey="image.home.hero" alt="sunset over the ocean, palm trees lining a coastal street" placeholderHeight="100%" placeholderRadius={0} placeholderLabel="upload your photo" placeholderBg={C.sandLight} style={{ height: "100%" }} />
-              </span>
-              <img className="sb-doodle" src="/brand/starburst-green.svg" alt="" width="96" height="96" />
-              {(getContent("home.hero.bubbleTags") || []).map((_, i) => (
-                <span key={i} className={`sb-tag sb-tag-${i + 1}`}>
-                  <FloatingTag contentKey="home.hero.bubbleTags" index={i} field="text" style={tagStyle} />
-                </span>
-              ))}
+            <figure className="sb-hero-media">
+              <HeroVideo />
             </figure>
             <div className="sb-hero-copy">
               <p className="sb-script sb-hero-kicker"><EditableText contentKey="home.hero.kicker" as="span" /></p>
