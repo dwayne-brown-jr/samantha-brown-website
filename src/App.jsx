@@ -15,6 +15,7 @@ import ServiceDetailPage from "./pages/ServiceDetailPage";
 import AboutPage from "./pages/AboutPage";
 import ResourcesPage from "./pages/ResourcesPage";
 import ContactPage from "./pages/ContactPage";
+import PrivacyPage from "./pages/PrivacyPage";
 import UgcPage, { UgcHeader } from "./pages/UgcPage";
 
 export default function App() {
@@ -65,6 +66,7 @@ export default function App() {
     about: <AboutPage setPage={setPage} />,
     resources: <ResourcesPage />,
     contact: <ContactPage />,
+    privacy: <PrivacyPage />,
     ugc: <UgcPage />,
   };
 

@@ -451,6 +451,27 @@ export const defaultContent = {
   // ─── FOOTER ───
   "footer.tagline": "built with intention, not perfection",
 
+  // privacy policy page (/#privacy), added 2026-12-11
+  "privacy.hero.heading": "privacy policy",
+  "privacy.hero.updated": "last updated december 11, 2026",
+  "privacy.intro": "this page explains what information bysamanthabrown.com collects, how I use it and the choices you have. I keep it simple: I only collect what I need to reply to you, send what you asked for and run my business.",
+  "privacy.who.heading": "who I am",
+  "privacy.who.body": "this website is run by samantha brown (by samantha brown). if you have any question about your information, email me at sam@bysamanthabrown.com.",
+  "privacy.collect.heading": "what I collect",
+  "privacy.collect.body": "only what you choose to give me: your name and email when you join my newsletter, the answers you type into my discovery call form, and anything you send me by email or direct message. I don't ask for payment details on this website.",
+  "privacy.use.heading": "how I use it",
+  "privacy.use.body": "to reply to you, book and run our calls, deliver the services you sign up for, and send the newsletter you asked for (every email has an unsubscribe link). I never sell, rent or trade your information.",
+  "privacy.tools.heading": "tools that help me",
+  "privacy.tools.body": "a few trusted services handle parts of this for me: flodesk (newsletter), dubsado (discovery call forms and client paperwork), netlify (hosts this website and keeps basic technical logs, like browser type and IP address, to keep it running and secure) and supabase (stores this website's own text and photos, not visitor information). each follows its own privacy policy.",
+  "privacy.cookies.heading": "cookies",
+  "privacy.cookies.body": "this website doesn't use advertising or tracking cookies. the newsletter and booking forms are run by flodesk and dubsado, which may set their own cookies so the forms work.",
+  "privacy.connected.heading": "my private business tools",
+  "privacy.connected.body": "I use a private planning tool, just for me, that connects to my own accounts (for example, read-only access to my own pinterest boards and pins). it only reads my own information, isn't used by anyone else, doesn't collect anything from visitors to this website, and never posts or changes anything on those accounts. that information stays private, is never shared or sold, and I can disconnect it at any time.",
+  "privacy.choices.heading": "your choices",
+  "privacy.choices.body": "you can unsubscribe from my emails at any time, and you can email me to see, correct or delete the information I have about you. I'll take care of it as soon as I can.",
+  "privacy.changes.heading": "changes",
+  "privacy.changes.body": "if this policy changes, I'll update this page and the date at the top.",
+
   // ─── IMAGES ───
   "image.home.welcome": null,
   "image.home.pathCard0": null,

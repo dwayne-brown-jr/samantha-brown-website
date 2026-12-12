@@ -153,6 +153,7 @@ function Footer({ setPage, isEditing }) {
           <ul className="sb-nav-links sb-foot-links">
             {NAV_LINKS.map((l) => <li key={l.label}><PageLink to={l.page} onNavigate={() => go(l.page, l.section)}>{l.label}</PageLink></li>)}
             {email && <li><a href={`mailto:${email}`}>{email}</a></li>}
+            <li><PageLink to="privacy" onNavigate={() => go("privacy")}>privacy</PageLink></li>
           </ul>
         </nav>
         <p className="sb-foot-fine"><EditableText contentKey="global.copyright" as="span" /></p>

@@ -165,3 +165,8 @@
   .sb-split-pills { position: static; order: 2; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 10px; max-width: 34ch; }
   .sb-split-pill { position: static; font-size: .8125rem; }
 }
+
+/* privacy policy */
+.sb-legal { max-width: 720px; }
+.sb-legal h2 { margin: var(--s8) 0 var(--s3); }
+.sb-legal p { line-height: 1.7; }
